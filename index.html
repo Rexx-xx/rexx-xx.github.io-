@@ -1,0 +1,2409 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Learning Quest</title>
+    <style>
+:root {
+  --bg: #edf7f0;
+  --surface: #fbfffc;
+  --surface-strong: #ffffff;
+  --ink: #15362c;
+  --muted: #6c827a;
+  --line: #d8eadf;
+  --green: #42b879;
+  --green-dark: #188357;
+  --mint: #dff6e9;
+  --yellow: #f2bf4b;
+  --pink: #e97795;
+  --blue: #56a6d9;
+  --theme-soft: rgba(66, 184, 121, 0.18);
+  --theme-shadow: rgba(24, 131, 87, 0.22);
+  --theme-glow: rgba(66, 184, 121, 0.18);
+  --theme-bg-end: #e7f4ef;
+  --theme-panel: #eaf9ef;
+  --section-scroll-height: 300px;
+  font-family: Inter, "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+}
+
+:root[data-theme="forest"] {
+  --bg: #eef6ef;
+  --green: #3a9d62;
+  --green-dark: #176342;
+  --mint: #dcefe2;
+  --ink: #123328;
+  --theme-soft: rgba(58, 157, 98, 0.18);
+  --theme-shadow: rgba(23, 99, 66, 0.22);
+  --theme-glow: rgba(58, 157, 98, 0.18);
+  --theme-bg-end: #e2f0e7;
+  --theme-panel: #e7f5eb;
+}
+
+:root[data-theme="ocean"] {
+  --bg: #edf7f8;
+  --green: #4aa7b4;
+  --green-dark: #1f7280;
+  --mint: #def3f5;
+  --line: #d4e9ec;
+  --ink: #14363d;
+  --theme-soft: rgba(74, 167, 180, 0.18);
+  --theme-shadow: rgba(31, 114, 128, 0.22);
+  --theme-glow: rgba(74, 167, 180, 0.2);
+  --theme-bg-end: #e2f2f5;
+  --theme-panel: #e8f8fa;
+}
+
+:root[data-theme="sunrise"] {
+  --bg: #fff5ed;
+  --green: #eb9b4a;
+  --green-dark: #c66c24;
+  --mint: #fff0dd;
+  --line: #f0ddc8;
+  --ink: #3d2b18;
+  --theme-soft: rgba(235, 155, 74, 0.18);
+  --theme-shadow: rgba(198, 108, 36, 0.22);
+  --theme-glow: rgba(235, 155, 74, 0.2);
+  --theme-bg-end: #fff0df;
+  --theme-panel: #fff4e8;
+}
+
+:root[data-theme="pure"] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --surface-strong: #ffffff;
+  --ink: #161616;
+  --muted: #747474;
+  --line: #e8e8e8;
+  --green: #222222;
+  --green-dark: #000000;
+  --mint: #f5f5f5;
+  --theme-soft: rgba(0, 0, 0, 0.04);
+  --theme-shadow: rgba(0, 0, 0, 0.12);
+  --theme-glow: rgba(0, 0, 0, 0.05);
+  --theme-bg-end: #f7f7f7;
+  --theme-panel: #fafafa;
+}
+
+:root[data-theme="mono"] {
+  --bg: #171717;
+  --surface: #222222;
+  --surface-strong: #262626;
+  --ink: #f4f4f4;
+  --muted: #a3a3a3;
+  --line: #3a3a3a;
+  --green: #9b9b9b;
+  --green-dark: #d8d8d8;
+  --mint: #303030;
+  --theme-soft: rgba(255, 255, 255, 0.06);
+  --theme-shadow: rgba(0, 0, 0, 0.38);
+  --theme-glow: rgba(255, 255, 255, 0.08);
+  --theme-bg-end: #101010;
+  --theme-panel: #242424;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 16% 18%, var(--theme-soft), transparent 24rem),
+    linear-gradient(145deg, var(--surface) 0%, var(--bg) 48%, var(--theme-bg-end) 100%);
+}
+
+button {
+  border: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+}
+
+.phone-frame {
+  width: min(420px, 100%);
+  min-height: 820px;
+  padding: 22px 22px 92px;
+  border: 1px solid rgba(21, 54, 44, 0.12);
+  border-radius: 34px;
+  background: var(--surface);
+  box-shadow: 0 24px 80px var(--theme-shadow);
+  backdrop-filter: blur(18px);
+}
+
+.top-bar,
+.section-heading,
+.hero-stats,
+.action-row,
+.meta-row,
+.quest-details {
+  display: flex;
+  align-items: center;
+}
+
+.top-bar,
+.section-heading {
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.eyebrow,
+.level-label,
+.helper-text,
+.quest-type,
+.user-line {
+  margin: 0;
+  color: var(--muted);
+}
+
+.eyebrow {
+  font-size: 13px;
+}
+
+.user-line {
+  margin-top: 4px;
+  font-size: 12px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+h2 {
+  font-size: 18px;
+}
+
+h3 {
+  font-size: 17px;
+  line-height: 1.45;
+}
+
+.streak-badge {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: #ffffff;
+  background: linear-gradient(150deg, var(--green), var(--green-dark));
+  box-shadow: 0 12px 24px var(--theme-shadow);
+}
+
+.streak-badge span {
+  display: block;
+  margin-top: 7px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 0.8;
+}
+
+.streak-badge small {
+  font-size: 11px;
+}
+
+.goal-badge {
+  width: 70px;
+  min-width: 70px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  color: var(--green-dark);
+  background: var(--theme-panel);
+  box-shadow: 0 10px 24px var(--theme-shadow);
+  cursor: pointer;
+}
+
+.goal-badge span {
+  display: block;
+  margin-top: 5px;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 0.8;
+}
+
+.goal-badge small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.goal-panel {
+  display: grid;
+  gap: 6px;
+  margin: 18px 0 14px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(145deg, var(--surface-strong), var(--theme-panel));
+}
+
+.goal-panel span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.goal-panel strong {
+  font-size: 20px;
+}
+
+.hero-panel {
+  margin: 22px 0 16px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(145deg, var(--surface-strong), var(--theme-panel));
+}
+
+.xp-bar {
+  height: 10px;
+  margin-top: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dbece3;
+}
+
+.xp-bar span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--green), var(--green-dark));
+}
+
+.xp-bar.large {
+  height: 14px;
+  margin-top: 14px;
+}
+
+.growth-hero {
+  margin-bottom: 16px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: linear-gradient(145deg, var(--surface-strong), var(--theme-panel));
+  box-shadow: 0 18px 38px var(--theme-shadow);
+}
+
+.growth-hero span,
+.growth-hero p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.growth-hero h2 {
+  margin-top: 8px;
+  font-size: 25px;
+}
+
+.growth-hero strong {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.hero-stats {
+  margin-top: 18px;
+  gap: 12px;
+}
+
+.hero-stats div,
+.stat-cards article,
+.growth-list article {
+  flex: 1;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.hero-stats strong,
+.stat-cards strong,
+.growth-list strong {
+  display: block;
+  font-size: 22px;
+}
+
+.hero-stats span,
+.stat-cards span,
+.growth-list span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.tab-nav {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 10;
+  width: min(376px, calc(100% - 32px));
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(232, 246, 237, 0.76);
+}
+
+.tab-button {
+  min-height: 42px;
+  border-radius: 13px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.tab-button.active {
+  color: #ffffff;
+  background: var(--green-dark);
+  box-shadow: 0 8px 18px var(--theme-shadow);
+}
+
+.content-area {
+  position: relative;
+  min-height: 520px;
+  padding-top: 18px;
+}
+
+body.is-focus-mode .phone-frame {
+  display: flex;
+  flex-direction: column;
+}
+
+body.is-focus-mode .top-bar,
+body.is-focus-mode .hero-panel,
+body.is-focus-mode .section-heading,
+body.is-focus-mode .draw-stage,
+body.is-focus-mode .helper-text,
+body.is-focus-mode .tab-nav {
+  opacity: 0.32;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+body.is-focus-mode .top-bar,
+body.is-focus-mode .hero-panel {
+  transform: scale(0.98);
+}
+
+body.is-focus-mode .content-area {
+  display: grid;
+  align-items: center;
+  flex: 1;
+  min-height: 540px;
+}
+
+body.is-focus-mode .view:not(#draw) {
+  display: none;
+}
+
+body.is-focus-mode #draw {
+  display: grid;
+  align-content: center;
+  min-height: 540px;
+}
+
+body.is-focus-mode .draw-stage {
+  order: 2;
+  min-height: 130px;
+}
+
+body.is-focus-mode .timer-panel {
+  order: 1;
+}
+
+body.is-focus-mode .action-row {
+  order: 3;
+}
+
+body.is-focus-mode .helper-text {
+  order: 4;
+}
+
+body.is-focus-mode .quest-card {
+  min-height: 120px;
+  padding: 16px;
+  transform: scale(0.94);
+}
+
+body.is-focus-mode .quest-card h3 {
+  margin-bottom: 8px;
+  font-size: 17px;
+}
+
+body.is-focus-mode .quest-details {
+  display: none;
+}
+
+body.is-focus-mode .timer-panel {
+  min-height: 300px;
+  padding: 38px 18px;
+  border-color: var(--green);
+  box-shadow: 0 28px 80px var(--theme-shadow);
+  transform: scale(1.03);
+}
+
+body.is-focus-mode .timer-panel strong {
+  font-size: 76px;
+}
+
+body.is-focus-mode .timer-panel span,
+body.is-focus-mode .timer-panel small {
+  font-size: 14px;
+}
+
+body.is-focus-mode .action-row {
+  position: relative;
+  z-index: 2;
+}
+
+.view {
+  display: none;
+}
+
+.view.active {
+  display: block;
+}
+
+.section-heading {
+  margin-bottom: 14px;
+}
+
+.section-heading span {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.section-heading.small {
+  margin-top: 24px;
+}
+
+.fold-section {
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface-strong);
+  overflow: hidden;
+}
+
+.fold-section summary {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 14px;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 800;
+}
+
+.fold-section summary::-webkit-details-marker {
+  display: none;
+}
+
+.fold-section summary::after {
+  content: "▶";
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.fold-section[open] summary::after {
+  content: "▼";
+}
+
+.fold-section summary em {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.daily-card,
+.quest-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--surface-strong);
+}
+
+.daily-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 14px;
+  padding: 16px;
+  border-radius: 18px;
+}
+
+.daily-card p {
+  margin: 6px 0 12px;
+  color: var(--muted);
+}
+
+.featured {
+  box-shadow: 0 16px 34px rgba(36, 109, 77, 0.11);
+}
+
+.card-rarity {
+  width: 44px;
+  height: 44px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 14px;
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.card-rarity.n {
+  background: #7b9290;
+}
+
+.card-rarity.r {
+  background: var(--blue);
+}
+
+.card-rarity.sr {
+  background: var(--yellow);
+}
+
+.card-rarity.ssr {
+  background: var(--pink);
+}
+
+.meta-row,
+.quest-details {
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.meta-row span,
+.quest-details span {
+  padding: 6px 9px;
+  border-radius: 999px;
+  color: var(--green-dark);
+  background: var(--mint);
+  font-size: 12px;
+}
+
+.primary-action,
+.secondary-action,
+.complete-action {
+  min-height: 48px;
+  border-radius: 16px;
+  font-weight: 700;
+}
+
+.primary-action {
+  width: 100%;
+  margin: 16px 0;
+  color: #ffffff;
+  background: linear-gradient(145deg, var(--green), var(--green-dark));
+  box-shadow: 0 12px 28px var(--theme-shadow);
+}
+
+.primary-action.compact {
+  width: auto;
+  flex: 1.2;
+  min-width: 104px;
+  margin: 0;
+}
+
+.secondary-action {
+  flex: 1;
+  border: 1px solid var(--line);
+  background: var(--surface-strong);
+}
+
+.secondary-action.full {
+  width: 100%;
+}
+
+.reset-cooldown {
+  width: calc(100% - 24px);
+  margin: 0 12px 12px;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  outline: 0;
+  color: var(--ink);
+  background: var(--surface-strong);
+  font: inherit;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px var(--theme-soft);
+}
+
+.custom-card-form,
+.settings-form,
+.note-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 0;
+  padding: 14px;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--surface-strong);
+}
+
+.note-form {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+}
+
+.note-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  max-height: var(--section-scroll-height);
+  overflow: auto;
+}
+
+.note-item {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-strong);
+}
+
+.note-item p {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.note-item span {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.complete-action {
+  flex: 1;
+  color: #ffffff;
+  background: #203f36;
+}
+
+.pool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.today-list {
+  display: grid;
+  gap: 10px;
+  max-height: var(--section-scroll-height);
+  overflow: auto;
+  padding: 0 12px 12px;
+  margin-bottom: 0;
+}
+
+.list-card {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding: 14px 42px 14px 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-strong);
+}
+
+.list-card-top,
+.list-card-meta,
+.list-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.list-card-top strong {
+  font-size: 13px;
+}
+
+.list-card h3 {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.list-card-meta {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.status-ready,
+.status-running {
+  color: var(--green-dark);
+  font-weight: 700;
+}
+
+.status-abandoned {
+  color: var(--muted);
+}
+
+.card-close {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  min-height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 500;
+}
+
+.pool-manage-list {
+  display: grid;
+  gap: 10px;
+  max-height: var(--section-scroll-height);
+  overflow: auto;
+  padding: 0 12px 12px;
+}
+
+.pool-toggle,
+.pool-edit,
+.save-edit,
+.cancel-edit {
+  min-width: 54px;
+  min-height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--mint);
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pool-edit {
+  color: var(--ink);
+  background: var(--surface-strong);
+}
+
+.pool-delete {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  min-height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #a33b3b;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  font-weight: 500;
+}
+
+.inline-edit-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.pool-chip {
+  min-height: 46px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-strong);
+  color: var(--muted);
+}
+
+.pool-chip.active {
+  color: var(--green-dark);
+  border-color: var(--green);
+  background: var(--mint);
+  font-weight: 700;
+}
+
+.draw-stage {
+  display: grid;
+  place-items: center;
+  min-height: 218px;
+}
+
+.quest-card {
+  width: 100%;
+  min-height: 202px;
+  padding: 20px;
+  border-radius: 24px;
+  box-shadow: 0 24px 48px rgba(36, 109, 77, 0.14);
+  transform-origin: center;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.quest-card.is-drawing {
+  transform: rotateY(10deg) scale(0.98);
+  box-shadow: 0 10px 24px rgba(36, 109, 77, 0.09);
+}
+
+.card-glow {
+  position: absolute;
+  inset: -80px -100px auto auto;
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  background: var(--theme-glow);
+}
+
+.quest-card .card-rarity {
+  position: relative;
+}
+
+.quest-type {
+  position: relative;
+  margin-top: 22px;
+  font-size: 14px;
+}
+
+.quest-card h3 {
+  position: relative;
+  margin: 10px 0 18px;
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.custom-tag {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: var(--green-dark);
+  background: var(--mint);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.action-row {
+  gap: 10px;
+}
+
+.helper-text {
+  margin-top: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.timer-panel {
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 26px 18px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: linear-gradient(145deg, var(--surface-strong), var(--theme-panel));
+}
+
+.timer-panel span,
+.timer-panel small {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.timer-panel strong {
+  font-size: 60px;
+  line-height: 1;
+}
+
+.quote-line {
+  max-width: 280px;
+  margin: 6px 0 0;
+  color: var(--ink);
+  text-align: center;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.hidden {
+  display: none;
+}
+
+.minimal-focus-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: none;
+  place-items: center;
+  align-content: center;
+  gap: 18px;
+  color: #111111;
+  background: #ffffff;
+}
+
+.minimal-focus-overlay.active {
+  display: grid;
+}
+
+.minimal-focus-overlay.dark {
+  color: #ffffff;
+  background: #000000;
+}
+
+.minimal-focus-overlay strong {
+  font-size: clamp(72px, 18vw, 180px);
+  line-height: 1;
+  letter-spacing: 0;
+}
+
+.minimal-focus-overlay span {
+  color: currentColor;
+  opacity: 0.42;
+  font-size: 14px;
+}
+
+.growth-list,
+.achievement-list,
+.bar-list,
+.stat-cards {
+  display: grid;
+  gap: 10px;
+}
+
+.growth-list,
+.achievement-list {
+  max-height: var(--section-scroll-height);
+  overflow: auto;
+  padding: 0 12px 12px;
+}
+
+.achievement-list article {
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-strong);
+  color: var(--muted);
+}
+
+.achievement-list article.achieved {
+  color: var(--ink);
+  border-color: var(--green);
+  background: var(--mint);
+  font-weight: 700;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 44px 1fr 42px;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.bar-row div {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #dbece3;
+}
+
+.bar-row b {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--green), var(--green-dark));
+}
+
+.bar-row em {
+  color: var(--muted);
+  font-style: normal;
+  text-align: right;
+  font-size: 12px;
+}
+
+.stat-cards {
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 22px;
+}
+
+.stat-cards article,
+.settings-stats article {
+  text-align: center;
+}
+
+.settings-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.settings-stats article {
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-strong);
+}
+
+.settings-stats span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.settings-stats strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 20px;
+}
+
+@media (max-width: 460px) {
+  .app-shell {
+    padding: 0;
+  }
+
+  .phone-frame {
+    min-height: 100vh;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .tab-nav {
+    bottom: 12px;
+  }
+
+  .timer-panel strong {
+    font-size: 54px;
+  }
+
+  body.is-focus-mode .timer-panel {
+    min-height: 280px;
+  }
+
+  body.is-focus-mode .timer-panel strong {
+    font-size: 64px;
+  }
+}
+
+</style>
+  </head>
+  <body>
+    <main class="app-shell" aria-label="Learning Quest prototype">
+      <section class="phone-frame">
+        <header class="top-bar">
+          <div>
+            <p class="eyebrow">今日成长</p>
+            <h1 id="appTitleText">Learning Quest</h1>
+            <p class="user-line" id="userLine">成长玩家的任务卡</p>
+          </div>
+          <div class="goal-badge" aria-label="目标倒计时">
+            <span id="goalDaysLeft">30</span>
+            <small>天后</small>
+          </div>
+        </header>
+
+        <nav class="tab-nav" aria-label="主导航">
+          <button class="tab-button active" data-view="home" type="button">首页</button>
+          <button class="tab-button" data-view="draw" type="button">抽卡</button>
+          <button class="tab-button" data-view="growth" type="button">成长</button>
+          <button class="tab-button" data-view="stats" type="button">随笔</button>
+          <button class="tab-button" data-view="settings" type="button">设置</button>
+        </nav>
+
+        <section class="content-area">
+          <div class="view active" id="home">
+            <div class="section-heading">
+              <h2>今日任务</h2>
+              <span id="drawCountText">自由换卡</span>
+            </div>
+
+            <article class="daily-card featured" id="homeFeaturedCard">
+              <div class="card-rarity sr">SR</div>
+              <div>
+                <h3>学习任务</h3>
+                <p>学习一个实用技能 20 分钟</p>
+                <div class="meta-row">
+                  <span>20 min</span>
+                  <span>经验 +30</span>
+                  <span>积分 +20</span>
+                </div>
+              </div>
+            </article>
+
+            <button class="primary-action" data-jump="draw" type="button">去抽今日任务</button>
+
+            <details class="fold-section" open>
+              <summary>
+                <span>今日卡片</span>
+                <em id="todayTaskCount">1 张</em>
+              </summary>
+              <div class="today-list" id="todayList" aria-label="今日任务列表"></div>
+            </details>
+
+            <div class="pool-grid" aria-label="卡池预览">
+              <button class="pool-chip active" data-pool="random" type="button">随机池</button>
+              <button class="pool-chip" data-pool="study" type="button">学习池</button>
+              <button class="pool-chip" data-pool="fitness" type="button">运动池</button>
+              <button class="pool-chip" data-pool="reading" type="button">阅读池</button>
+              <button class="pool-chip" data-pool="skill" type="button">技能池</button>
+              <button class="pool-chip" data-pool="side" type="button">副业池</button>
+              <button class="pool-chip" data-pool="tidy" type="button">整理池</button>
+              <button class="pool-chip" data-pool="rest" type="button">休息池</button>
+            </div>
+
+            <details class="fold-section">
+              <summary>
+                <span>卡池管理</span>
+                <em id="poolManageCount">0 张</em>
+              </summary>
+              <div class="pool-manage-list" id="poolManageList"></div>
+              <button class="secondary-action full reset-cooldown" id="resetCooldownButton" type="button">重置冷却</button>
+            </details>
+
+            <details class="fold-section">
+              <summary>
+                <span>添加任务卡</span>
+                <em>自定义</em>
+              </summary>
+              <form class="custom-card-form" id="customCardForm">
+                <label>
+                  <span>任务名称</span>
+                  <input id="customTitle" name="title" type="text" placeholder="例如 背 20 个单词" />
+                </label>
+                <div class="form-grid">
+                  <label>
+                    <span>卡池</span>
+                    <select id="customPool" name="poolId">
+                      <option value="study">学习池</option>
+                      <option value="fitness">运动池</option>
+                      <option value="reading">阅读池</option>
+                      <option value="skill">技能池</option>
+                      <option value="tidy">整理池</option>
+                      <option value="side">副业池</option>
+                      <option value="rest">休息池</option>
+                    </select>
+                  </label>
+                  <label>
+                    <span>时间</span>
+                    <input id="customDuration" name="durationMinutes" type="number" min="1" max="180" value="25" />
+                  </label>
+                </div>
+                <label>
+                  <span>难度</span>
+                  <select id="customDifficulty" name="difficulty">
+                    <option value="低">低</option>
+                    <option value="中" selected>中</option>
+                    <option value="高">高</option>
+                  </select>
+                </label>
+                <button class="secondary-action full" type="submit">加入卡池</button>
+              </form>
+            </details>
+          </div>
+
+          <div class="view" id="draw">
+            <div class="section-heading">
+              <h2>抽卡中心</h2>
+              <span id="drawsLeft">今日 3/3</span>
+            </div>
+
+            <div class="draw-stage">
+              <article class="quest-card" id="questCard" aria-live="polite">
+                <div class="card-glow"></div>
+                <span class="card-rarity sr" id="rarityLabel">SR</span>
+                <span class="custom-tag hidden" id="customTag">自定义</span>
+                <p class="quest-type" id="questType">学习任务</p>
+                <h3 id="questTitle">学习一个实用技能 20 分钟</h3>
+                <div class="quest-details">
+                  <span id="questTime">20 min</span>
+                  <span id="questDifficulty">难度 中</span>
+                  <span id="questReward">积分 +20</span>
+                </div>
+              </article>
+            </div>
+
+            <div class="timer-panel" id="timerPanel">
+              <span>专注番茄钟</span>
+              <strong id="timerValue">20:00</strong>
+              <small id="timerStatus">抽到任务后点击开始</small>
+              <p class="quote-line" id="quoteLine">先开始，状态会在路上出现。</p>
+            </div>
+
+            <div class="action-row">
+              <button class="secondary-action" id="redrawButton" type="button">换一张</button>
+              <button class="primary-action compact hidden" id="startButton" type="button">开始</button>
+              <button class="secondary-action hidden" id="pauseButton" type="button">暂停</button>
+              <button class="primary-action compact hidden" id="resumeButton" type="button">继续</button>
+              <button class="secondary-action hidden" id="abandonButton" type="button">放弃</button>
+              <button class="complete-action" id="completeButton" type="button">完成</button>
+            </div>
+
+            <p class="helper-text" id="drawHint">不喜欢就换一张，喜欢再开始。</p>
+          </div>
+
+          <div class="view" id="growth">
+            <div class="section-heading">
+              <h2>我的成长</h2>
+              <span>Lv.3</span>
+            </div>
+
+            <section class="growth-hero">
+              <span id="goalNameText">坚持成长</span>
+              <h2>Lv.3 行动力学徒</h2>
+              <p id="goalSummaryText">还剩 30 天 / 共 30 天</p>
+              <div class="xp-bar large" aria-label="经验进度 65%">
+                <span id="growthXpBar" style="width: 65%"></span>
+              </div>
+              <strong id="growthXpCaption">距离 Lv.4 还差 35% 经验</strong>
+            </section>
+
+            <details class="fold-section" open>
+              <summary>
+                <span>成长数据</span>
+                <em>等级/经验</em>
+              </summary>
+              <div class="growth-list">
+                <article>
+                  <span>等级</span>
+                  <strong>行动力学徒</strong>
+                </article>
+                <article>
+                  <span>经验值</span>
+                  <strong id="growthXpText">65%</strong>
+                </article>
+                <article>
+                  <span>成长积分</span>
+                  <strong id="pointsValue">1280</strong>
+                </article>
+                <article>
+                  <span>完成任务</span>
+                  <strong id="doneValue">186</strong>
+                </article>
+                <article>
+                  <span>连续完成</span>
+                  <strong id="growthStreakText">7 天</strong>
+                </article>
+              </div>
+            </details>
+
+            <details class="fold-section">
+              <summary>
+                <span>成就系统</span>
+                <em>2/5</em>
+              </summary>
+              <div class="achievement-list">
+                <article class="achieved">完成 10 个任务</article>
+                <article class="achieved">连续签到 7 天</article>
+                <article>完成 50 个任务</article>
+                <article>连续签到 30 天</article>
+                <article>学习时长 100 小时</article>
+              </div>
+            </details>
+          </div>
+
+          <div class="view" id="stats">
+            <div class="section-heading">
+              <h2>随笔</h2>
+              <span>便签提醒</span>
+            </div>
+
+            <form class="note-form" id="noteForm">
+              <label>
+                <span>写点什么</span>
+                <textarea id="noteText" rows="4" placeholder="感悟、清单、提醒事项都可以"></textarea>
+              </label>
+              <label>
+                <span>提醒时间</span>
+                <input id="noteRemindAt" type="datetime-local" />
+              </label>
+              <button class="primary-action" type="submit">添加便签</button>
+            </form>
+
+            <div class="note-list" id="noteList"></div>
+          </div>
+
+          <div class="view" id="settings">
+            <div class="section-heading">
+              <h2>设置</h2>
+              <span>个性化</span>
+            </div>
+
+            <form class="settings-form" id="settingsForm">
+              <label>
+                <span>用户命名</span>
+                <input id="userNameInput" name="userName" type="text" placeholder="输入你的昵称" />
+              </label>
+              <label>
+                <span>应用标题</span>
+                <input id="appTitleInput" name="appTitle" type="text" placeholder="例如 自律抽卡" />
+              </label>
+              <div class="form-grid">
+                <label>
+                  <span>坚持目标</span>
+                  <input id="goalNameInput" name="goalName" type="text" placeholder="例如 坚持学 AI" />
+                </label>
+                <label>
+                  <span>目标天数</span>
+                  <input id="goalDaysInput" name="goalDays" type="number" min="1" max="365" />
+                </label>
+              </div>
+              <label>
+                <span>主题颜色</span>
+                <select id="themeSelect" name="theme">
+                  <option value="mint">薄荷绿</option>
+                  <option value="forest">森林绿</option>
+                  <option value="ocean">海盐蓝</option>
+                  <option value="sunrise">日出橙</option>
+                  <option value="pure">纯白</option>
+                  <option value="mono">黑灰</option>
+                </select>
+              </label>
+              <label>
+                <span>极简专注背景</span>
+                <select id="minimalFocusBgSelect" name="minimalFocusBg">
+                  <option value="white">白色</option>
+                  <option value="black">黑色</option>
+                </select>
+              </label>
+              <button class="primary-action" type="submit">保存设置</button>
+            </form>
+          </div>
+        </section>
+      </section>
+      <section class="minimal-focus-overlay" id="minimalFocusOverlay" aria-label="极简专注模式">
+        <strong id="minimalTimerValue">20:00</strong>
+        <span>点击退出</span>
+      </section>
+    </main>
+    <script>
+const HOUR_MS = 60 * 60 * 1000;
+
+const QUESTS = [
+  { id: "ai-basics", rarity: "SR", poolId: "study", pool: "学习任务", title: "学习 AI 基础概念", durationMinutes: 20, difficulty: "中", points: 24, xp: 32 },
+  { id: "english-words", rarity: "R", poolId: "study", pool: "学习任务", title: "背 20 个英语单词", durationMinutes: 15, difficulty: "低", points: 14, xp: 18 },
+  { id: "course-notes", rarity: "R", poolId: "study", pool: "学习任务", title: "整理一页课程笔记", durationMinutes: 20, difficulty: "中", points: 22, xp: 28 },
+  { id: "daily-review", rarity: "R", poolId: "study", pool: "学习任务", title: "复盘今天学到的 3 件事", durationMinutes: 10, difficulty: "低", points: 12, xp: 16 },
+  { id: "walk-stretch", rarity: "R", poolId: "fitness", pool: "运动任务", title: "完成一次拉伸或快走", durationMinutes: 15, difficulty: "低", points: 15, xp: 18 },
+  { id: "squat-set", rarity: "R", poolId: "fitness", pool: "运动任务", title: "做 3 组深蹲", durationMinutes: 10, difficulty: "低", points: 14, xp: 18 },
+  { id: "core-training", rarity: "SR", poolId: "fitness", pool: "运动任务", title: "完成核心训练", durationMinutes: 20, difficulty: "中", points: 24, xp: 32 },
+  { id: "posture-reset", rarity: "N", poolId: "fitness", pool: "运动任务", title: "肩颈放松和体态调整", durationMinutes: 8, difficulty: "低", points: 8, xp: 10 },
+  { id: "read-book", rarity: "R", poolId: "reading", pool: "阅读任务", title: "阅读一本书", durationMinutes: 20, difficulty: "中", points: 20, xp: 26 },
+  { id: "copy-lines", rarity: "N", poolId: "reading", pool: "阅读任务", title: "摘抄 3 句有用的话", durationMinutes: 10, difficulty: "低", points: 10, xp: 12 },
+  { id: "reading-note", rarity: "SR", poolId: "reading", pool: "阅读任务", title: "写一段读书感想", durationMinutes: 20, difficulty: "中", points: 24, xp: 32 },
+  { id: "article-skim", rarity: "R", poolId: "reading", pool: "阅读任务", title: "读一篇长文章并标重点", durationMinutes: 15, difficulty: "低", points: 16, xp: 20 },
+  { id: "practice-tool", rarity: "R", poolId: "skill", pool: "技能任务", title: "练习一个工具快捷操作", durationMinutes: 15, difficulty: "低", points: 16, xp: 20 },
+  { id: "copy-work", rarity: "SR", poolId: "skill", pool: "技能任务", title: "临摹一个优秀作品", durationMinutes: 30, difficulty: "中", points: 32, xp: 42 },
+  { id: "one-output", rarity: "SR", poolId: "skill", pool: "技能任务", title: "完成一个小作品输出", durationMinutes: 45, difficulty: "高", points: 44, xp: 62 },
+  { id: "learn-shortcut", rarity: "N", poolId: "skill", pool: "技能任务", title: "学习 3 个新快捷键", durationMinutes: 8, difficulty: "低", points: 8, xp: 10 },
+  { id: "tidy-desk", rarity: "N", poolId: "tidy", pool: "整理任务", title: "整理桌面和待办清单", durationMinutes: 10, difficulty: "低", points: 10, xp: 12 },
+  { id: "clean-files", rarity: "R", poolId: "tidy", pool: "整理任务", title: "清理电脑文件夹", durationMinutes: 15, difficulty: "低", points: 14, xp: 18 },
+  { id: "room-corner", rarity: "R", poolId: "tidy", pool: "整理任务", title: "整理房间一个角落", durationMinutes: 20, difficulty: "中", points: 22, xp: 28 },
+  { id: "plan-tomorrow", rarity: "N", poolId: "tidy", pool: "整理任务", title: "写下明天 3 个重点", durationMinutes: 8, difficulty: "低", points: 8, xp: 10 },
+  { id: "topic-list", rarity: "R", poolId: "side", pool: "副业任务", title: "写 5 个内容选题", durationMinutes: 20, difficulty: "中", points: 24, xp: 32 },
+  { id: "script-draft", rarity: "SR", poolId: "side", pool: "副业任务", title: "写一版短内容脚本", durationMinutes: 30, difficulty: "中", points: 34, xp: 46 },
+  { id: "material-board", rarity: "R", poolId: "side", pool: "副业任务", title: "整理一组素材库", durationMinutes: 20, difficulty: "中", points: 24, xp: 32 },
+  { id: "deep-project", rarity: "SSR", poolId: "side", pool: "副业任务", title: "推进一个长期项目", durationMinutes: 45, difficulty: "高", points: 50, xp: 70 },
+  { id: "quiet-breath", rarity: "N", poolId: "rest", pool: "休息任务", title: "安静呼吸 5 分钟", durationMinutes: 5, difficulty: "低", points: 6, xp: 8 },
+  { id: "drink-water", rarity: "N", poolId: "rest", pool: "休息任务", title: "喝水并离开屏幕", durationMinutes: 5, difficulty: "低", points: 6, xp: 8 },
+  { id: "slow-walk", rarity: "R", poolId: "rest", pool: "休息任务", title: "散步放空", durationMinutes: 15, difficulty: "低", points: 12, xp: 16 },
+  { id: "sleep-setup", rarity: "R", poolId: "rest", pool: "休息任务", title: "做早睡准备", durationMinutes: 20, difficulty: "中", points: 20, xp: 24 },
+];
+
+function cloneQuest(quest) {
+  return { ...quest, status: "drawn", remainingSeconds: quest.durationMinutes * 60 };
+}
+
+function createInitialState() {
+  return {
+    points: 1280,
+    completed: 186,
+    drawCount: 0,
+    xpPercent: 65,
+    streak: 7,
+    selectedPool: "random",
+    customQuests: [],
+    disabledQuestIds: [],
+    deletedQuestIds: [],
+    questOverrides: {},
+    cooldowns: {},
+    notes: [],
+    settings: {
+      userName: "成长玩家",
+      appTitle: "Learning Quest",
+      theme: "mint",
+      minimalFocusBg: "white",
+      goalName: "坚持成长",
+      goalDays: 30,
+      goalStartedAt: Date.now(),
+    },
+    currentQuest: cloneQuest(QUESTS[0]),
+    todayTasks: [],
+    lastCheckInDate: "",
+  };
+}
+
+function selectPool(state, poolId) {
+  state.selectedPool = poolId;
+  return state.selectedPool;
+}
+
+function poolName(poolId) {
+  const names = {
+    study: "学习任务",
+    fitness: "运动任务",
+    reading: "阅读任务",
+    skill: "技能任务",
+    tidy: "整理任务",
+    side: "副业任务",
+    rest: "休息任务",
+  };
+  return names[poolId] || "学习任务";
+}
+
+function getAllQuests(state) {
+  const deleted = new Set(state.deletedQuestIds || []);
+  const overrides = state.questOverrides || {};
+  return QUESTS.concat(state.customQuests || [])
+    .filter((quest) => !deleted.has(quest.id))
+    .map((quest) => ({ ...quest, ...(overrides[quest.id] || {}) }));
+}
+
+function isQuestEnabled(state, quest) {
+  return !(state.disabledQuestIds || []).includes(quest.id);
+}
+
+function isQuestCooling(state, quest, now = Date.now()) {
+  return Number(state.cooldowns?.[quest.id] || 0) > now;
+}
+
+function getAvailableQuests(state, now = Date.now()) {
+  const allQuests = getAllQuests(state);
+  return allQuests.filter((quest) => {
+    const inPool = state.selectedPool === "random" || quest.poolId === state.selectedPool;
+    return inPool && isQuestEnabled(state, quest) && !isQuestCooling(state, quest, now);
+  });
+}
+
+function putCurrentQuestOnCooldown(state, now) {
+  const quest = state.currentQuest;
+  if (quest && (quest.status === "drawn" || quest.status === "abandoned")) {
+    state.cooldowns = { ...(state.cooldowns || {}), [quest.id]: now + HOUR_MS };
+  }
+}
+
+function drawQuest(state, random = Math.random, now = Date.now()) {
+  putCurrentQuestOnCooldown(state, now);
+  let quests = getAvailableQuests(state, now);
+  if (quests.length === 0) {
+    return null;
+  }
+  const index = Math.min(quests.length - 1, Math.floor(random() * quests.length));
+  const quest = cloneQuest(quests[index]);
+  state.drawCount += 1;
+  state.currentQuest = quest;
+  return quest;
+}
+
+function redrawQuest(state, random = Math.random, now = Date.now()) {
+  return drawQuest(state, random, now);
+}
+
+function startQuest(state) {
+  if (!state.currentQuest || state.currentQuest.status === "completed") return null;
+  state.currentQuest.status = "running";
+  if (state.currentQuest.remainingSeconds <= 0) {
+    state.currentQuest.remainingSeconds = state.currentQuest.durationMinutes * 60;
+  }
+  if (!state.todayTasks.includes(state.currentQuest)) state.todayTasks.push(state.currentQuest);
+  return state.currentQuest;
+}
+
+function pauseQuest(state) {
+  if (!state.currentQuest || state.currentQuest.status !== "running") return null;
+  state.currentQuest.status = "paused";
+  return state.currentQuest;
+}
+
+function resumeQuest(state) {
+  if (!state.currentQuest || state.currentQuest.status !== "paused") return null;
+  state.currentQuest.status = "running";
+  return state.currentQuest;
+}
+
+function tickQuest(state) {
+  if (!state.currentQuest || state.currentQuest.status !== "running") return null;
+  state.currentQuest.remainingSeconds = Math.max(0, state.currentQuest.remainingSeconds - 1);
+  if (state.currentQuest.remainingSeconds === 0) state.currentQuest.status = "ready";
+  return state.currentQuest;
+}
+
+function abandonQuest(state) {
+  if (!state.currentQuest || state.currentQuest.status === "completed") return null;
+  state.currentQuest.status = "abandoned";
+  state.currentQuest.remainingSeconds = state.currentQuest.durationMinutes * 60;
+  return state.currentQuest;
+}
+
+function completeQuest(state) {
+  const quest = state.currentQuest;
+  if (!quest || quest.status === "completed") return { rewarded: false };
+  quest.status = "completed";
+  quest.remainingSeconds = 0;
+  state.points += quest.points;
+  state.completed += 1;
+  state.xpPercent = Math.min(99, state.xpPercent + Math.ceil(quest.xp / 10));
+  return { rewarded: true, quest };
+}
+
+function removeTodayTask(state, questId) {
+  state.todayTasks = (state.todayTasks || []).filter((quest) => quest.id !== questId);
+  return state.todayTasks;
+}
+
+function addCustomQuest(state, input) {
+  const title = String(input.title || "").trim();
+  if (!title) return null;
+  const durationMinutes = clampMinutes(input.durationMinutes || 25);
+  const difficulty = input.difficulty || "中";
+  const pointsByDifficulty = { 低: 12, 中: 24, 高: 42 };
+  const xpByDifficulty = { 低: 16, 中: 32, 高: 60 };
+  const quest = {
+    id: `custom-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+    rarity: difficulty === "高" ? "SR" : "R",
+    poolId: input.poolId || "study",
+    pool: poolName(input.poolId || "study"),
+    title,
+    durationMinutes,
+    difficulty,
+    points: pointsByDifficulty[difficulty] || 24,
+    xp: xpByDifficulty[difficulty] || 32,
+    isCustom: true,
+  };
+  state.customQuests.push(quest);
+  return quest;
+}
+
+function clampMinutes(value) {
+  return Math.min(180, Math.max(1, Number(value || 25)));
+}
+
+function updateQuest(state, questId, patch) {
+  const all = getAllQuests(state);
+  const quest = all.find((item) => item.id === questId);
+  if (!quest) return null;
+  const nextPatch = {
+    ...patch,
+  };
+  if (nextPatch.durationMinutes) {
+    nextPatch.durationMinutes = clampMinutes(nextPatch.durationMinutes);
+  }
+  if (nextPatch.poolId) {
+    nextPatch.pool = poolName(nextPatch.poolId);
+  }
+
+  const customIndex = (state.customQuests || []).findIndex((item) => item.id === questId);
+  if (customIndex >= 0) {
+    state.customQuests[customIndex] = { ...state.customQuests[customIndex], ...nextPatch };
+    return state.customQuests[customIndex];
+  }
+
+  state.questOverrides = {
+    ...(state.questOverrides || {}),
+    [questId]: {
+      ...(state.questOverrides?.[questId] || {}),
+      ...nextPatch,
+    },
+  };
+  return { ...quest, ...state.questOverrides[questId] };
+}
+
+function deleteQuest(state, questId) {
+  state.deletedQuestIds = Array.from(new Set([...(state.deletedQuestIds || []), questId]));
+  return true;
+}
+
+function toggleQuestEnabled(state, questId, enabled) {
+  const ids = new Set(state.disabledQuestIds || []);
+  if (enabled) ids.delete(questId);
+  else ids.add(questId);
+  state.disabledQuestIds = Array.from(ids);
+  return enabled;
+}
+
+function resetCooldowns(state) {
+  state.cooldowns = {};
+  return state.cooldowns;
+}
+
+function addNote(state, input) {
+  const text = String(input.text || "").trim();
+  if (!text) return null;
+  const note = {
+    id: `note-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+    text,
+    remindAt: input.remindAt || "",
+    done: false,
+    notified: false,
+    createdAt: Date.now(),
+  };
+  state.notes = state.notes || [];
+  state.notes.unshift(note);
+  return note;
+}
+
+function updateSettings(state, nextSettings) {
+  const previousGoalDays = state.settings.goalDays;
+  state.settings = { ...state.settings, ...nextSettings };
+  if (nextSettings.goalDays && Number(nextSettings.goalDays) !== Number(previousGoalDays)) {
+    state.settings.goalStartedAt = Date.now();
+  }
+  state.settings.goalDays = Number(state.settings.goalDays || 30);
+  return state.settings;
+}
+
+function dateToLocalKey(date = new Date()) {
+  if (typeof date === "string") return date;
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+function previousDateKey(dateKey) {
+  const date = new Date(`${dateKey}T00:00:00`);
+  date.setDate(date.getDate() - 1);
+  return dateToLocalKey(date);
+}
+
+function checkIn(state, date = new Date()) {
+  const today = dateToLocalKey(date);
+  if (state.lastCheckInDate === today) {
+    return { checked: false, streak: state.streak };
+  }
+  state.streak = state.lastCheckInDate === previousDateKey(today) ? state.streak + 1 : 1;
+  state.lastCheckInDate = today;
+  return { checked: true, streak: state.streak };
+}
+
+function refreshStreak(state, date = new Date()) {
+  if (!state.lastCheckInDate) return state.streak;
+  const today = dateToLocalKey(date);
+  if (state.lastCheckInDate !== today && state.lastCheckInDate !== previousDateKey(today)) {
+    state.streak = 0;
+  }
+  return state.streak;
+}
+
+function getGoalProgress(settings, now = Date.now()) {
+  const startedAt = Number(settings.goalStartedAt || now);
+  const elapsedDays = Math.max(0, Math.floor((now - startedAt) / (24 * 60 * 60 * 1000)));
+  const goalDays = Number(settings.goalDays || 30);
+  return {
+    elapsedDays,
+    remainingDays: Math.max(0, goalDays - elapsedDays),
+    goalDays,
+  };
+}
+
+const api = {
+  HOUR_MS,
+  QUESTS,
+  createInitialState,
+  selectPool,
+  getAllQuests,
+  getAvailableQuests,
+  drawQuest,
+  redrawQuest,
+  startQuest,
+  pauseQuest,
+  resumeQuest,
+  tickQuest,
+  abandonQuest,
+  completeQuest,
+  removeTodayTask,
+  addCustomQuest,
+  updateQuest,
+  deleteQuest,
+  toggleQuestEnabled,
+  resetCooldowns,
+  addNote,
+  updateSettings,
+  checkIn,
+  refreshStreak,
+  getGoalProgress,
+};
+
+if (typeof module !== "undefined") module.exports = api;
+if (typeof window !== "undefined") window.LearningQuestGame = api;
+
+</script>
+    <script>
+const game = window.LearningQuestGame;
+const storageKey = "learningQuestStateV3";
+
+const quotes = [
+  "先开始，状态会在路上出现。",
+  "行动是治愈犹豫的最好方式。",
+  "今天多做一点，明天就轻一点。",
+  "不需要很厉害才开始，开始后才会变厉害。",
+  "把注意力交给此刻，事情就会变小。",
+];
+
+const rarityClass = { N: "n", R: "r", SR: "sr", SSR: "ssr" };
+const statusText = {
+  drawn: "待开始",
+  running: "进行中",
+  paused: "已暂停",
+  ready: "可领取",
+  completed: "已完成",
+  abandoned: "已放弃",
+};
+
+let state = loadState();
+let timerId = null;
+let quoteIndex = 0;
+let editingQuestId = "";
+
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => document.querySelectorAll(selector);
+
+const tabButtons = $$(".tab-button");
+const views = $$(".view");
+const jumpButtons = $$("[data-jump]");
+const poolChips = $$(".pool-chip");
+const questCard = $("#questCard");
+const rarityLabel = $("#rarityLabel");
+const customTag = $("#customTag");
+const questType = $("#questType");
+const questTitle = $("#questTitle");
+const questTime = $("#questTime");
+const questDifficulty = $("#questDifficulty");
+const questReward = $("#questReward");
+const startButton = $("#startButton");
+const pauseButton = $("#pauseButton");
+const resumeButton = $("#resumeButton");
+const abandonButton = $("#abandonButton");
+const redrawButton = $("#redrawButton");
+const completeButton = $("#completeButton");
+const drawHint = $("#drawHint");
+const drawsLeft = $("#drawsLeft");
+const drawCountText = $("#drawCountText");
+const pointsValue = $("#pointsValue");
+const doneValue = $("#doneValue");
+const growthXpText = $("#growthXpText");
+const growthStreakText = $("#growthStreakText");
+const todayList = $("#todayList");
+const todayTaskCount = $("#todayTaskCount");
+const timerValue = $("#timerValue");
+const timerStatus = $("#timerStatus");
+const quoteLine = $("#quoteLine");
+const homeFeaturedCard = $("#homeFeaturedCard");
+const customCardForm = $("#customCardForm");
+const customTitle = $("#customTitle");
+const customPool = $("#customPool");
+const customDuration = $("#customDuration");
+const customDifficulty = $("#customDifficulty");
+const settingsForm = $("#settingsForm");
+const userNameInput = $("#userNameInput");
+const appTitleInput = $("#appTitleInput");
+const goalNameInput = $("#goalNameInput");
+const goalDaysInput = $("#goalDaysInput");
+const themeSelect = $("#themeSelect");
+const minimalFocusBgSelect = $("#minimalFocusBgSelect");
+const userLine = $("#userLine");
+const appTitleText = $("#appTitleText");
+const goalDaysLeft = $("#goalDaysLeft");
+const goalNameText = $("#goalNameText");
+const goalSummaryText = $("#goalSummaryText");
+const poolManageList = $("#poolManageList");
+const poolManageCount = $("#poolManageCount");
+const growthXpBar = $("#growthXpBar");
+const growthXpCaption = $("#growthXpCaption");
+const resetCooldownButton = $("#resetCooldownButton");
+const noteForm = $("#noteForm");
+const noteText = $("#noteText");
+const noteRemindAt = $("#noteRemindAt");
+const noteList = $("#noteList");
+const minimalFocusOverlay = $("#minimalFocusOverlay");
+const minimalTimerValue = $("#minimalTimerValue");
+
+function loadState() {
+  const defaults = game.createInitialState();
+  try {
+    const stored = JSON.parse(localStorage.getItem(storageKey));
+    if (!stored) return defaults;
+    return {
+      ...defaults,
+      ...stored,
+      settings: { ...defaults.settings, ...(stored.settings || {}) },
+      customQuests: stored.customQuests || [],
+      disabledQuestIds: stored.disabledQuestIds || [],
+      deletedQuestIds: stored.deletedQuestIds || [],
+      questOverrides: stored.questOverrides || {},
+      cooldowns: stored.cooldowns || {},
+      notes: stored.notes || [],
+      todayTasks: stored.todayTasks || [],
+      lastCheckInDate: stored.lastCheckInDate || "",
+      currentQuest: stored.currentQuest || defaults.currentQuest,
+    };
+  } catch {
+    return defaults;
+  }
+}
+
+function saveState() {
+  localStorage.setItem(storageKey, JSON.stringify(state));
+}
+
+function switchView(viewId) {
+  tabButtons.forEach((button) => button.classList.toggle("active", button.dataset.view === viewId));
+  views.forEach((view) => view.classList.toggle("active", view.id === viewId));
+}
+
+function formatSeconds(seconds) {
+  const minutes = Math.floor(seconds / 60).toString().padStart(2, "0");
+  const rest = (seconds % 60).toString().padStart(2, "0");
+  return `${minutes}:${rest}`;
+}
+
+function nextQuote() {
+  quoteIndex = (quoteIndex + 1) % quotes.length;
+  quoteLine.textContent = quotes[quoteIndex];
+}
+
+function applySettings() {
+  const previousStreak = state.streak;
+  game.refreshStreak(state);
+  if (state.streak !== previousStreak) saveState();
+  document.documentElement.dataset.theme = state.settings.theme;
+  document.body.classList.toggle(
+    "is-focus-mode",
+    state.currentQuest.status === "running" || state.currentQuest.status === "paused"
+  );
+  minimalFocusOverlay.classList.toggle("dark", state.settings.minimalFocusBg === "black");
+
+  const progress = game.getGoalProgress(state.settings);
+  appTitleText.textContent = state.settings.appTitle;
+  userLine.textContent = `${state.settings.userName}的任务卡`;
+  goalDaysLeft.textContent = progress.remainingDays;
+  goalNameText.textContent = state.settings.goalName;
+  goalSummaryText.textContent = `${state.settings.goalName}，还剩 ${progress.remainingDays} 天 / 共 ${progress.goalDays} 天`;
+  userNameInput.value = state.settings.userName;
+  appTitleInput.value = state.settings.appTitle;
+  goalNameInput.value = state.settings.goalName;
+  goalDaysInput.value = state.settings.goalDays;
+  themeSelect.value = state.settings.theme;
+  minimalFocusBgSelect.value = state.settings.minimalFocusBg;
+}
+
+function renderQuest(quest) {
+  rarityLabel.textContent = quest.rarity;
+  rarityLabel.className = `card-rarity ${rarityClass[quest.rarity]}`;
+  customTag.classList.toggle("hidden", !quest.isCustom);
+  questType.textContent = quest.pool;
+  questTitle.textContent = quest.title;
+  questTime.textContent = `${quest.durationMinutes} min`;
+  questDifficulty.textContent = `难度 ${quest.difficulty}`;
+  questReward.textContent = `积分 +${quest.points}`;
+}
+
+function renderHomeCard() {
+  const quest = state.currentQuest;
+  homeFeaturedCard.innerHTML = `
+    <div class="card-rarity ${rarityClass[quest.rarity]}">${quest.rarity}</div>
+    <div>
+      <h3>${quest.pool}</h3>
+      <p>${quest.title} ${quest.durationMinutes} 分钟</p>
+      <div class="meta-row">
+        <span>${statusText[quest.status]}</span>
+        <span>${quest.isCustom ? "自定义" : "系统卡"}</span>
+      </div>
+    </div>
+  `;
+}
+
+function renderTodayTasks() {
+  todayTaskCount.textContent = `${state.todayTasks.length} 张`;
+  todayList.innerHTML = state.todayTasks.length
+    ? state.todayTasks
+        .map(
+          (quest) => `
+            <article class="list-card today-item">
+              <button class="card-close today-delete" data-quest-id="${quest.id}" type="button" aria-label="删除今日卡片">×</button>
+              <div class="list-card-top">
+                <span class="card-rarity ${rarityClass[quest.rarity]}">${quest.rarity}</span>
+                <strong>${quest.pool}</strong>
+              </div>
+              <h3>${quest.title}</h3>
+              <div class="list-card-meta">
+                <span>${quest.durationMinutes} min</span>
+                <span class="status-${quest.status}">${statusText[quest.status]}</span>
+              </div>
+            </article>
+          `
+        )
+        .join("")
+    : `<article class="list-card empty-card"><h3>还没有开始任务</h3><div class="list-card-meta"><span>抽到喜欢的卡再开始</span></div></article>`;
+}
+
+function renderPoolManagement() {
+  const all = game.getAllQuests(state);
+  const quests =
+    state.selectedPool === "random" ? all : all.filter((quest) => quest.poolId === state.selectedPool);
+  poolManageCount.textContent = `${quests.length} 张`;
+  poolManageList.innerHTML = quests
+    .map((quest) => {
+      const disabled = (state.disabledQuestIds || []).includes(quest.id);
+      const cooldownUntil = Number(state.cooldowns?.[quest.id] || 0);
+      const cooling = cooldownUntil > Date.now();
+      const editing = editingQuestId === quest.id;
+      return `
+        <article class="list-card pool-manage-item">
+          <button class="card-close pool-delete" data-quest-id="${quest.id}" type="button" aria-label="删除卡片">×</button>
+          <div class="list-card-top">
+            <span class="card-rarity ${rarityClass[quest.rarity]}">${quest.rarity}</span>
+            <strong>${quest.pool}</strong>
+          </div>
+          <h3>${quest.title}</h3>
+          <div class="list-card-meta">
+            <span>${quest.durationMinutes} min</span>
+            <span>${cooling ? "冷却中" : disabled ? "已暂停" : "保留"}</span>
+          </div>
+          <div class="list-card-actions">
+            <button class="pool-toggle" data-quest-id="${quest.id}" type="button">${disabled ? "恢复" : "暂停"}</button>
+            <button class="pool-edit" data-quest-id="${quest.id}" type="button">编辑</button>
+          </div>
+          ${
+            editing
+              ? `
+                <form class="inline-edit-form" data-quest-id="${quest.id}">
+                  <label><span>任务名称</span><input name="title" value="${quest.title}" /></label>
+                  <div class="form-grid">
+                    <label>
+                      <span>卡池</span>
+                      <select name="poolId">
+                        ${["study", "fitness", "reading", "skill", "tidy", "side", "rest"]
+                          .map((poolId) => `<option value="${poolId}" ${quest.poolId === poolId ? "selected" : ""}>${poolLabel(poolId)}</option>`)
+                          .join("")}
+                      </select>
+                    </label>
+                    <label><span>时间</span><input name="durationMinutes" type="number" min="1" max="180" value="${quest.durationMinutes}" /></label>
+                  </div>
+                  <label>
+                    <span>难度</span>
+                    <select name="difficulty">
+                      ${["低", "中", "高"].map((level) => `<option value="${level}" ${quest.difficulty === level ? "selected" : ""}>${level}</option>`).join("")}
+                    </select>
+                  </label>
+                  <div class="list-card-actions">
+                    <button class="save-edit" type="submit">保存</button>
+                    <button class="cancel-edit" type="button">取消</button>
+                  </div>
+                </form>
+              `
+              : ""
+          }
+        </article>
+      `;
+    })
+    .join("");
+}
+
+function poolLabel(poolId) {
+  const labels = {
+    study: "学习池",
+    fitness: "运动池",
+    reading: "阅读池",
+    skill: "技能池",
+    tidy: "整理池",
+    side: "副业池",
+    rest: "休息池",
+  };
+  return labels[poolId] || "学习池";
+}
+
+function renderNotes() {
+  noteList.innerHTML = (state.notes || []).length
+    ? state.notes
+        .map(
+          (note) => `
+            <article class="note-item ${note.done ? "done" : ""}">
+              <p>${note.text}</p>
+              <span>${note.remindAt ? `提醒：${note.remindAt.replace("T", " ")}` : "无提醒"}</span>
+            </article>
+          `
+        )
+        .join("")
+    : `<article class="note-item"><p>还没有随笔</p><span>写一点感悟或清单吧</span></article>`;
+}
+
+function renderProgress() {
+  pointsValue.textContent = state.points;
+  doneValue.textContent = state.completed;
+  drawsLeft.textContent = `已换 ${state.drawCount} 张`;
+  drawCountText.textContent = "自由换卡";
+  growthXpText.textContent = `${state.xpPercent}%`;
+  growthXpBar.style.width = `${state.xpPercent}%`;
+  growthXpCaption.textContent = `距离 Lv.4 还差 ${100 - state.xpPercent}% 经验`;
+  growthStreakText.textContent = `${state.streak} 天`;
+}
+
+function renderTimer() {
+  const value = formatSeconds(state.currentQuest.remainingSeconds);
+  timerValue.textContent = value;
+  minimalTimerValue.textContent = value;
+  timerStatus.textContent = statusText[state.currentQuest.status];
+}
+
+function renderActions() {
+  const status = state.currentQuest.status;
+  startButton.classList.toggle("hidden", status !== "drawn" && status !== "abandoned");
+  pauseButton.classList.toggle("hidden", status !== "running");
+  resumeButton.classList.toggle("hidden", status !== "paused");
+  abandonButton.classList.toggle("hidden", status !== "running" && status !== "paused");
+  redrawButton.classList.toggle("hidden", status === "running" || status === "paused");
+  completeButton.classList.toggle("hidden", status !== "ready" && status !== "running");
+  completeButton.textContent = status === "ready" ? "领取奖励" : "提前完成";
+}
+
+function renderAll() {
+  applySettings();
+  renderQuest(state.currentQuest);
+  renderHomeCard();
+  renderTodayTasks();
+  renderPoolManagement();
+  renderNotes();
+  renderProgress();
+  renderTimer();
+  renderActions();
+}
+
+function animateCard(nextQuest) {
+  if (!nextQuest) return;
+  questCard.classList.add("is-drawing");
+  window.setTimeout(() => {
+    renderQuest(nextQuest);
+    questCard.classList.remove("is-drawing");
+  }, 180);
+}
+
+function changeCurrentQuest() {
+  const quest = game.drawQuest(state);
+  if (!quest) {
+    drawHint.textContent = "这个卡池暂时没有可抽任务，可以切换卡池或恢复暂停卡片。";
+    renderAll();
+    return;
+  }
+  animateCard(quest);
+  nextQuote();
+  drawHint.textContent = "换掉的卡会冷却 1 小时，暂时不会重复出现。";
+  saveState();
+  renderAll();
+}
+
+function playAlarm() {
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  if (!AudioContext) return;
+  const audio = new AudioContext();
+  for (let offset = 0; offset < 5; offset += 0.5) {
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+    oscillator.frequency.value = 880;
+    oscillator.type = "sine";
+    oscillator.connect(gain);
+    gain.connect(audio.destination);
+    gain.gain.setValueAtTime(0.0001, audio.currentTime + offset);
+    gain.gain.exponentialRampToValueAtTime(0.12, audio.currentTime + offset + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + offset + 0.12);
+    oscillator.start(audio.currentTime + offset);
+    oscillator.stop(audio.currentTime + offset + 0.14);
+  }
+}
+
+function beginTimer(message) {
+  clearInterval(timerId);
+  timerId = window.setInterval(() => {
+    game.tickQuest(state);
+    if (state.currentQuest.status === "ready") {
+      clearInterval(timerId);
+      drawHint.textContent = "倒计时结束，可以领取完成奖励。";
+      playAlarm();
+    }
+    saveState();
+    renderAll();
+  }, 1000);
+  drawHint.textContent = message;
+}
+
+function checkNoteReminders() {
+  const now = Date.now();
+  let changed = false;
+  (state.notes || []).forEach((note) => {
+    if (!note.remindAt || note.notified) return;
+    if (new Date(note.remindAt).getTime() <= now) {
+      note.notified = true;
+      changed = true;
+      drawHint.textContent = `便签提醒：${note.text}`;
+      playAlarm();
+    }
+  });
+  if (changed) {
+    saveState();
+    renderAll();
+  }
+}
+
+function startCurrentQuest() {
+  const quest = game.startQuest(state);
+  if (!quest) return;
+  nextQuote();
+  beginTimer("专注开始。中途可以暂停，也可以放弃重新选择。");
+  saveState();
+  renderAll();
+}
+
+function pauseCurrentQuest() {
+  game.pauseQuest(state);
+  clearInterval(timerId);
+  drawHint.textContent = "已暂停，准备好了再继续。";
+  saveState();
+  renderAll();
+}
+
+function resumeCurrentQuest() {
+  game.resumeQuest(state);
+  beginTimer("继续专注。");
+  saveState();
+  renderAll();
+}
+
+function abandonCurrentQuest() {
+  game.abandonQuest(state);
+  clearInterval(timerId);
+  drawHint.textContent = "已放弃这张卡，可以换一张更想做的。";
+  saveState();
+  renderAll();
+}
+
+function completeCurrentQuest() {
+  const result = game.completeQuest(state);
+  if (!result.rewarded) {
+    drawHint.textContent = "这张卡已经结算过了。";
+    return;
+  }
+  clearInterval(timerId);
+  drawHint.textContent = `获得 ${result.quest.xp} 经验和 ${result.quest.points} 积分。`;
+  saveState();
+  renderAll();
+}
+
+function submitCustomCard(event) {
+  event.preventDefault();
+  const quest = game.addCustomQuest(state, {
+    title: customTitle.value,
+    poolId: customPool.value,
+    durationMinutes: Number(customDuration.value),
+    difficulty: customDifficulty.value,
+  });
+  if (!quest) {
+    drawHint.textContent = "先写一个任务名称。";
+    return;
+  }
+  customTitle.value = "";
+  drawHint.textContent = `已加入卡池：${quest.title}`;
+  customCardForm.closest("details").open = false;
+  saveState();
+  renderAll();
+}
+
+function submitSettings(event) {
+  event.preventDefault();
+  game.updateSettings(state, {
+    userName: userNameInput.value.trim() || "成长玩家",
+    appTitle: appTitleInput.value.trim() || "Learning Quest",
+    goalName: goalNameInput.value.trim() || "坚持成长",
+    goalDays: Number(goalDaysInput.value || 30),
+    theme: themeSelect.value,
+    minimalFocusBg: minimalFocusBgSelect.value,
+  });
+  saveState();
+  renderAll();
+}
+
+function submitNote(event) {
+  event.preventDefault();
+  const note = game.addNote(state, {
+    text: noteText.value,
+    remindAt: noteRemindAt.value,
+  });
+  if (!note) {
+    drawHint.textContent = "先写一点内容。";
+    return;
+  }
+  noteText.value = "";
+  noteRemindAt.value = "";
+  saveState();
+  renderAll();
+}
+
+tabButtons.forEach((button) => button.addEventListener("click", () => switchView(button.dataset.view)));
+jumpButtons.forEach((button) => button.addEventListener("click", () => switchView(button.dataset.jump)));
+poolChips.forEach((chip) => {
+  chip.addEventListener("click", () => {
+    poolChips.forEach((item) => item.classList.remove("active"));
+    chip.classList.add("active");
+    game.selectPool(state, chip.dataset.pool);
+    drawHint.textContent = `已切换到${chip.textContent}。`;
+    saveState();
+    renderAll();
+  });
+});
+
+poolManageList.addEventListener("click", (event) => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  const questId = button.dataset.questId;
+  if (!questId) return;
+  if (button.classList.contains("pool-toggle")) {
+    const isDisabled = (state.disabledQuestIds || []).includes(questId);
+    game.toggleQuestEnabled(state, questId, isDisabled);
+  }
+  if (button.classList.contains("pool-edit")) {
+    editingQuestId = editingQuestId === questId ? "" : questId;
+  }
+  if (button.classList.contains("pool-delete")) {
+    if (!window.confirm("确定要从卡池删除这张卡吗？")) return;
+    game.deleteQuest(state, questId);
+    if (editingQuestId === questId) editingQuestId = "";
+  }
+  saveState();
+  renderAll();
+});
+
+poolManageList.addEventListener("submit", (event) => {
+  const form = event.target.closest(".inline-edit-form");
+  if (!form) return;
+  event.preventDefault();
+  const formData = new FormData(form);
+  game.updateQuest(state, form.dataset.questId, {
+    title: formData.get("title"),
+    poolId: formData.get("poolId"),
+    durationMinutes: Number(formData.get("durationMinutes")),
+    difficulty: formData.get("difficulty"),
+  });
+  editingQuestId = "";
+  saveState();
+  renderAll();
+});
+
+poolManageList.addEventListener("click", (event) => {
+  if (!event.target.closest(".cancel-edit")) return;
+  editingQuestId = "";
+  renderAll();
+});
+
+todayList.addEventListener("click", (event) => {
+  const button = event.target.closest(".today-delete");
+  if (!button) return;
+  if (!window.confirm("确定要删除这张今日卡片吗？")) return;
+  game.removeTodayTask(state, button.dataset.questId);
+  saveState();
+  renderAll();
+});
+
+goalDaysLeft.addEventListener("click", () => {
+  const result = game.checkIn(state);
+  drawHint.textContent = result.checked ? `打卡成功，连续 ${result.streak} 天。` : "今天已经打过卡。";
+  saveState();
+  renderAll();
+});
+
+resetCooldownButton.addEventListener("click", () => {
+  game.resetCooldowns(state);
+  drawHint.textContent = "冷却卡片已回到卡池。";
+  saveState();
+  renderAll();
+});
+
+redrawButton.addEventListener("click", changeCurrentQuest);
+startButton.addEventListener("click", startCurrentQuest);
+pauseButton.addEventListener("click", pauseCurrentQuest);
+resumeButton.addEventListener("click", resumeCurrentQuest);
+abandonButton.addEventListener("click", abandonCurrentQuest);
+completeButton.addEventListener("click", completeCurrentQuest);
+customCardForm.addEventListener("submit", submitCustomCard);
+settingsForm.addEventListener("submit", submitSettings);
+noteForm.addEventListener("submit", submitNote);
+timerValue.addEventListener("click", () => {
+  if (state.currentQuest.status === "running" || state.currentQuest.status === "paused") {
+    minimalFocusOverlay.classList.add("active");
+  }
+});
+minimalFocusOverlay.addEventListener("click", () => {
+  minimalFocusOverlay.classList.remove("active");
+});
+
+renderAll();
+window.setInterval(checkNoteReminders, 15000);
+
+</script>
+  </body>
+</html>
